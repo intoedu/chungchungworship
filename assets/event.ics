@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RLT//Songnyeon 2026//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rlt-songnyeon-20261215@rlt-songnyeon-1215.vercel.app
+DTSTAMP:20261202T000000Z
+DTSTART:20261215T063000Z
+DTEND:20261215T110000Z
+SUMMARY:개혁주의생명신학 7대 실천운동 송년의 밤
+LOCATION:송도주사랑교회 (인천광역시 연수구 해돋이로 90)
+DESCRIPTION:15:30 코이노니아 / 16:00 우먼콰이어 콘서트 / 17:00 송년의 밤 / 18:30 저녁만찬\n문의: 개혁주의생명신학 목회자협의회\nhttps://rlt-songnyeon-1215.vercel.app
+URL:https://rlt-songnyeon-1215.vercel.app
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 송년의 밤 (오후 3시 30분\, 송도주사랑교회)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
