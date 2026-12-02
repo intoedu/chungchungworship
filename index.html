@@ -15,8 +15,6 @@
 <meta property="og:image" content="https://rlt-songnyeon-1215.vercel.app/assets/og-thumbnail.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="815">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
@@ -60,7 +58,7 @@
   .cover .tag{font-family:var(--latin);font-weight:500;letter-spacing:.14em;font-size:clamp(15px,4.6vw,22px);
               background:linear-gradient(180deg,#f3dcb2,#c9995a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .cover .sub{font-weight:300;font-size:clamp(16px,4.9vw,22px);margin-top:clamp(36px,11vh,90px);letter-spacing:-.01em}
-  .cover h1{font-family:var(--serif);font-weight:800;font-size:clamp(50px,16.5vw,84px);line-height:1.3;margin-top:4px;padding:0 .1em;
+  .cover h1{font-family:var(--serif);font-weight:800;font-size:clamp(50px,16.5vw,84px);line-height:1.15;margin-top:6px;
             letter-spacing:-.02em;white-space:nowrap;
             background:linear-gradient(180deg,#fff6e2 0%,#f4dcae 38%,#d9a964 70%,#b8854a 100%);
             -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -185,119 +183,10 @@
     .back,.share{padding-left:80px;padding-right:80px}
     .share{max-width:520px;margin:0 auto}
   }
-  /* ───── 봉투 인트로 (시안: 봉투 디자인) ───── */
-  body.locked{overflow:hidden;height:100%}
-  .intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;
-         padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
-         background:radial-gradient(ellipse 90% 60% at 50% 45%,#2b3a86 0%,#1d2659 55%,#121729 100%);
-         transition:opacity .9s ease .25s,visibility 0s linear 1.2s}
-  .intro.gone{opacity:0;visibility:hidden}
-  .env{width:min(100%,460px);background:#fff;padding:7px;box-shadow:0 18px 50px rgba(0,0,0,.45);
-       border:2px solid var(--gold-soft);transition:transform 1s cubic-bezier(.6,-.2,.3,1),opacity .8s ease;
-       animation:envIn .9s ease both}
-  @keyframes envIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
-  .intro.gone .env{transform:translateY(-40px) scale(.94);opacity:0}
-  .env-in{border:1.5px solid #e6dcc6;padding:clamp(18px,5.5vw,28px) clamp(16px,5vw,26px) clamp(16px,4.5vw,22px);position:relative}
-  .env .lb{font-size:clamp(11px,3.1vw,13px);color:#777}
-  .env .lb b{font-weight:700;color:#b8955a;letter-spacing:.32em;margin-right:6px}
-  .env .from-org{color:var(--navy);font-weight:700;font-size:clamp(15px,4.4vw,19px);margin-top:4px;line-height:1.35;padding-right:clamp(64px,19vw,86px)}
-  .env .from-addr{padding-right:clamp(64px,19vw,86px);color:#555;font-size:clamp(11px,3.1vw,13px);line-height:1.6;margin-top:6px}
-  .env .from-addr b{color:var(--navy)}
-  .env .zip{display:inline-block;border:1px solid #ddd2bd;border-radius:6px;padding:1px 9px;margin-top:8px;
-            font-size:clamp(11px,3.1vw,13px);color:#555;letter-spacing:.1em}
-  .env .stamp{position:absolute;top:clamp(16px,5vw,26px);right:clamp(14px,4.5vw,24px);width:clamp(54px,16vw,72px);aspect-ratio:4/5;
-              border:1.5px dashed #cfc6b4;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-  .env .stamp img{width:62%;height:auto}
-  .env .stamp span{font-size:9px;color:#aaa;letter-spacing:.3em;padding-left:.3em}
-  .env .to{margin-top:clamp(26px,8vw,40px);padding-left:clamp(0px,6vw,40px)}
-  .env .to-line{display:flex;align-items:flex-end;gap:10px;margin-top:clamp(16px,5vw,26px)}
-  .env .to-name{flex:1;border-bottom:1.5px solid var(--navy);font-family:var(--serif);font-weight:800;color:var(--navy);
-                font-size:clamp(20px,6.4vw,28px);line-height:1.3;padding:0 2px 4px;min-height:1.6em;overflow-wrap:anywhere}
-  .env .gwiha{font-weight:700;color:var(--navy);font-size:clamp(20px,6.2vw,27px);letter-spacing:.2em;line-height:1.3;padding-bottom:4px}
-  .env .foot{display:flex;align-items:center;gap:10px;margin-top:clamp(24px,7vw,34px);font-size:clamp(11px,3.2vw,13px);color:#777}
-  .env .foot::before{content:"";width:34px;height:1.5px;background:#b8955a;flex:none}
-  .env .foot b{color:var(--navy);margin-left:4px}
-  .open-btn{margin-top:clamp(26px,6vh,40px);border:1px solid var(--gold-soft);background:linear-gradient(180deg,#e9cf9f,#c9995a);
-            color:#1c2952;font:800 clamp(16px,4.6vw,18px)/1 var(--sans);padding:16px 34px;border-radius:999px;cursor:pointer;
-            box-shadow:0 6px 18px rgba(0,0,0,.3);animation:pulse 2.4s ease-in-out infinite 1.2s}
-  @keyframes pulse{50%{box-shadow:0 6px 26px rgba(233,207,159,.55)}}
-  .intro .hint{color:rgba(255,255,255,.55);font-size:12px;margin-top:12px}
-
-  /* ───── 애니메이션 ───── */
-  .cover .reveal{transform:translateY(18px);filter:blur(4px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
-  body:not(.ready) .cover .reveal.on{opacity:0;transform:translateY(18px);filter:blur(4px)}
-  .cover .reveal.on{filter:none;transform:none;opacity:1}
-  .cover h1.reveal{transform:translateY(10px) scale(.92);letter-spacing:.06em}
-  .cover h1.reveal.on{transform:none;letter-spacing:-.02em;transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1.4s ease,letter-spacing 1.8s cubic-bezier(.2,.7,.2,1)}
-  body:not(.ready) .cover h1.reveal.on{letter-spacing:.06em}
-  .cover h1{background:
-      linear-gradient(110deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 60%) -150% 0/250% 100% no-repeat,
-      linear-gradient(180deg,#fff6e2 0%,#f4dcae 38%,#d9a964 70%,#b8854a 100%);
-    -webkit-background-clip:text;background-clip:text;animation:shine 5.5s ease-in-out 2.4s infinite}
-  @keyframes shine{0%{background-position:-150% 0,0 0}40%,100%{background-position:250% 0,0 0}}
-  .cover .tag{animation:glow 4s ease-in-out infinite}
-  @keyframes glow{50%{filter:drop-shadow(0 0 6px rgba(243,220,178,.55))}}
-  .bar,.gbar{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .15s}
-  .gbar{transform-origin:center}
-  .bar.on,.gbar.on{transform:scaleX(1)}
-  .moves span{display:inline-block;opacity:0;transform:translateY(10px) scale(.94);transition:opacity .6s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}
-  .moves.on span{opacity:1;transform:none}
-  .sched li.reveal{transform:translateX(-24px)}
-  .sched li.reveal.on{transform:none}
-  .concert img,.map img{transform:scale(1.08);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
-  .concert.on img,.map.on img{transform:scale(1)}
-  .concert,.map{overflow:hidden}
-  .concert img{display:block}
-  .gift{position:relative;overflow:hidden}
-  .gift::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:sweep 4.5s ease-in-out 1s infinite}
-  @keyframes sweep{0%{left:-60%}35%,100%{left:130%}}
-  .frame.reveal{transform:scale(.96)}
-  .frame.reveal.on{transform:none;transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-  .env::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(105deg,transparent 40%,rgba(255,236,200,.55) 50%,transparent 60%) -120% 0/250% 100% no-repeat;animation:envshine 3.8s ease-in-out 1s infinite}
-  .env{position:relative}
-  @keyframes envshine{0%{background-position:-120% 0}45%,100%{background-position:220% 0}}
-  .env .to-name{animation:ink 1.4s ease .7s both}
-  @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-  .intro.gone .env{transform:translateY(-60px) rotate(-2deg) scale(.9)}
-  .spark{position:fixed;z-index:30;width:9px;height:9px;margin:-4px 0 0 -4px;box-shadow:0 0 10px 2px rgba(255,214,140,.7);border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle,#fff6dc 0,#e9c27f 45%,rgba(233,194,127,0) 70%);animation:spark 1.2s cubic-bezier(.15,.7,.3,1) forwards}
-  @keyframes spark{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
-
-  @media (max-height:480px){.intro{justify-content:flex-start}.env{width:min(100%,420px)}.open-btn{margin-top:16px}}
-  /* 일정 저장·D-day */
-  .when-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-  .dday{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;background:#f5efe4;color:var(--navy);
-        font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
-  .dday:empty{display:none}
-  .cal{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--navy);
-       color:var(--navy);background:#fff;font:700 14px/1 var(--sans);text-decoration:none}
-  .cal svg{width:16px;height:16px}
-  .greet{font-family:var(--serif);font-weight:700;color:var(--gold-soft);font-size:clamp(14px,4vw,17px);margin-top:10px;min-height:1px}
-  .greet:empty{display:none}
-
-  @media (prefers-reduced-motion:reduce){.reveal,.cover .reveal,.moves span{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.bar,.gbar{transform:none;transition:none}.scroll,.env,.env::after,.open-btn,.cover h1,.cover .tag,.gift::after,.env .to-name{animation:none!important}.concert img,.map img{transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll{animation:none}}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" role="dialog" aria-label="초대장 봉투">
-  <div class="env"><div class="env-in">
-    <p class="lb"><b>FROM</b>보내는 사람</p>
-    <p class="from-org">개혁주의생명신학 목회자협의회</p>
-    <p class="from-addr">경기도 부천시 소사구 안곡로194번길 14 재홍관 2층 204호<br><b>TEL</b> 032-515-5004</p>
-    <span class="zip">우편번호 14780</span>
-    <div class="stamp" aria-hidden="true"><img src="assets/logo.png" alt=""><span>우표</span></div>
-    <div class="to">
-      <p class="lb"><b>TO</b>받는 분</p>
-      <div class="to-line"><span class="to-name" id="toName">목사님</span><span class="gwiha">귀하</span></div>
-    </div>
-    <p class="foot">개혁주의생명신학 7대 실천운동<b>송년의 밤</b></p>
-  </div></div>
-  <button class="open-btn" id="openBtn">초대장 열기</button>
-  <p class="hint">눌러서 초대장을 펼쳐 주세요</p>
-</div>
-
 <div class="wrap">
 
   <!-- 1. 표지 -->
@@ -307,7 +196,6 @@
     <p class="tag reveal">INVITATION · 2026</p>
     <p class="sub reveal">개혁주의생명신학 7대 실천운동</p>
     <h1 class="reveal">송년의 밤</h1>
-    <p class="greet reveal" id="greet"></p>
     <p class="msg reveal">이 귀하고 복된 자리에<br>소중한 목사님을 정중히 초대합니다.</p>
     <p class="when reveal"><span class="nb">2026년 12월 15일 (화)</span> <span class="nb">오후 3시 30분</span></p>
     <p class="where reveal"><img src="assets/logo.png" alt="">인천송도 주사랑교회</p>
@@ -344,10 +232,6 @@
         <div class="info reveal">
           <div><span class="dia"></span><span class="k">일시</span><span class="nb">2026년 12월 15일(화)</span> <span class="nb">오후 3시 30분</span></div>
           <div><span class="dia"></span><span class="k">장소</span><span class="nb"><img src="assets/logo.png" alt="">송도주사랑교회</span> <span class="nb">(장상길 목사 시무)</span></div>
-        </div>
-        <div class="when-tools reveal">
-          <span class="dday" id="dday"></span>
-          <a class="cal" id="calBtn" href="assets/event.ics" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>내 캘린더에 저장</a>
         </div>
         <ul class="sched">
           <li class="reveal"><time>15:30</time><span>코이노니아</span></li>
@@ -415,118 +299,46 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 표지: 반짝이는 별 + 떨어지는 금빛 가루 + 흐르는 물결선 (표지가 화면에 보일 때만 움직임)
+  // 표지: 별빛 (화면 크기에 맞춰 다시 그림, 매번 같은 배치)
   (function(){
-    const cover=document.querySelector('.cover'), c=document.getElementById('stars'), x=c.getContext('2d');
-    const svg=document.getElementById('wave'), NS='http://www.w3.org/2000/svg';
-    let W=0,H=0,stars=[],dust=[],paths=[],visible=true,last=0;
-    function setup(){
+    const c=document.getElementById('stars'), x=c.getContext('2d');
+    function draw(){
       const r=c.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
-      W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-      let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-      stars=[];const n=Math.round(W*H/900);
-      for(let i=0;i<n;i++){const big=rnd()<.06;stars.push({x:rnd()*W,y:rnd()*H,r:big?1.2+rnd()*1.6:.3+rnd()*.9,
-        a:big?.35+rnd()*.3:.25+rnd()*.6,warm:rnd()<.2,big,sp:.6+rnd()*2.2,ph:rnd()*6.3,tw:rnd()<.45})}
-      dust=[];for(let i=0;i<Math.round(W/14);i++)dust.push(newDust(rnd,true));
-    }
-    function newDust(rnd,init){rnd=rnd||Math.random;return{x:rnd()*W,y:init?rnd()*H:-10,r:.6+rnd()*1.8,vy:.15+rnd()*.45,vx:-.15+rnd()*.3,ph:rnd()*6.3,a:.35+rnd()*.5}}
-    function drawStars(t){
-      x.clearRect(0,0,W,H);
-      for(const s of stars){
-        let al=s.a; if(s.tw) al*=.45+.55*(.5+.5*Math.sin(t/1000*s.sp+s.ph));
-        x.beginPath();x.arc(s.x,s.y,s.r,0,7);
-        x.fillStyle=s.big?`rgba(140,160,230,${al})`:s.warm?`rgba(214,180,150,${al})`:`rgba(200,210,255,${al})`;x.fill();
-        if(s.tw&&s.r>1&&al>.5){x.globalAlpha=(al-.5)*1.2;x.strokeStyle='rgba(255,240,215,.7)';x.lineWidth=.6;
-          x.beginPath();x.moveTo(s.x-s.r*3,s.y);x.lineTo(s.x+s.r*3,s.y);x.moveTo(s.x,s.y-s.r*3);x.lineTo(s.x,s.y+s.r*3);x.stroke();x.globalAlpha=1}
-      }
-      for(const d of dust){
-        d.y+=d.vy;d.x+=d.vx+Math.sin(t/1600+d.ph)*.2; if(d.y>H+10){Object.assign(d,newDust())}
-        const g=x.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r*3);
-        g.addColorStop(0,`rgba(255,226,170,${d.a})`);g.addColorStop(1,'rgba(255,226,170,0)');
-        x.fillStyle=g;x.beginPath();x.arc(d.x,d.y,d.r*3,0,7);x.fill();
+      c.width=r.width*d; c.height=r.height*d; x.setTransform(d,0,0,d,0,0);
+      let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+      const n=Math.round(r.width*r.height/900);
+      for(let i=0;i<n;i++){
+        const px=rnd()*r.width, py=rnd()*r.height, big=rnd()<.06, rad=big?1.2+rnd()*1.6:.3+rnd()*.9;
+        x.beginPath(); x.arc(px,py,rad,0,7);
+        x.fillStyle=rnd()<.2?`rgba(214,180,150,${.4+rnd()*.5})`:`rgba(200,210,255,${.25+rnd()*.6})`;
+        if(big) x.fillStyle=`rgba(140,160,230,${.35+rnd()*.3})`;
+        x.fill();
       }
     }
-    // 물결선
+    draw(); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,150)});
+  })();
+  // 표지: 금빛 물결선
+  (function(){
+    const svg=document.getElementById('wave'), NS='http://www.w3.org/2000/svg';
     const defs=document.createElementNS(NS,'defs');
-    defs.innerHTML='<linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#d9a56a" stop-opacity=".6"/><stop offset=".5" stop-color="#b9a8d8" stop-opacity=".35"/><stop offset="1" stop-color="#e2c29a" stop-opacity=".65"/></linearGradient>';
+    defs.innerHTML='<linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#d9a56a" stop-opacity=".55"/><stop offset=".5" stop-color="#b9a8d8" stop-opacity=".35"/><stop offset="1" stop-color="#e2c29a" stop-opacity=".6"/></linearGradient>';
     svg.appendChild(defs);
-    for(let i=0;i<34;i++){const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke','url(#wg)');
-      p.setAttribute('stroke-width','.5');p.setAttribute('vector-effect','non-scaling-stroke');svg.appendChild(p);paths.push(p)}
-    function drawWave(t){
-      const sh=t/1000*.35;
-      paths.forEach((p,i)=>{const k=i/33,a=60+k*40,ph=k*1.4,y0=330+k*30;let d='';
-        for(let xx=-10;xx<=410;xx+=10){const y=y0+Math.sin(xx/400*Math.PI*2.1+ph+sh)*a*.55+Math.sin(xx/400*Math.PI*.9-ph-sh*.6)*a*.45;
-          d+=(xx<0?'M':'L')+xx+' '+y.toFixed(1)+' '}
-        p.setAttribute('d',d)});
+    for(let i=0;i<34;i++){
+      const p=document.createElementNS(NS,'path'), k=i/33, a=60+k*40, ph=k*1.4, y0=330+k*30;
+      let d='';
+      for(let xx=-10;xx<=410;xx+=10){
+        const y=y0+Math.sin(xx/400*Math.PI*2.1+ph)*a*.55+Math.sin(xx/400*Math.PI*.9-ph)*a*.45;
+        d+=(xx<0?'M':'L')+xx+' '+y.toFixed(1)+' ';
+      }
+      p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke','url(#wg)');
+      p.setAttribute('stroke-width','.5'); p.setAttribute('vector-effect','non-scaling-stroke');
+      svg.appendChild(p);
     }
-    function loop(t){
-      if(visible&&t-last>32){last=t;drawStars(t);drawWave(t)}
-      if(!RM) requestAnimationFrame(loop);
-    }
-    setup();drawStars(0);drawWave(0);
-    if(!RM){requestAnimationFrame(loop);new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cover)}
-    let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{setup();drawStars(performance.now())},150)});
   })();
 
-  // 금빛 반짝임 터짐 (봉투 열 때)
-  function burst(el){
-    if(RM) return; const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-    for(let i=0;i<26;i++){
-      const s=document.createElement('i');s.className='spark';const ang=Math.random()*6.283,dist=60+Math.random()*130;
-      s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',Math.cos(ang)*dist+'px');s.style.setProperty('--dy',Math.sin(ang)*dist+'px');
-      s.style.animationDelay=Math.random()*.12+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1400);
-    }
-  }
-
-  // 개인 초대: 주소 끝에 ?to=이름  (예: ?to=홍길동)
-  (function(){
-    let raw='';
-    try{raw=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,'').trim().slice(0,24)}catch{}
-    const titles=['목사','장로','권사','집사','사모','전도사','선교사','교수','총장','회장','대표','총재','강도사'];
-    let name='';
-    if(raw){
-      if(/님$/.test(raw)) name=raw;
-      else if(titles.some(t=>raw.endsWith(t))) name=raw+'님';
-      else name=raw+' 목사님';
-      document.getElementById('toName').textContent=name;
-      document.getElementById('greet').textContent=name+'께';
-      document.title=name+'께 드리는 초대장 | 송년의 밤';
-    }
-    const intro=document.getElementById('intro');
-    let seen=false; try{seen=sessionStorage.getItem('opened')==='1'}catch{}
-    if(seen){intro.remove();document.body.classList.add('ready');return}
-    document.body.classList.add('locked');
-    document.getElementById('openBtn').onclick=()=>{
-      burst(document.getElementById('openBtn')); intro.classList.add('gone'); document.body.classList.remove('locked');
-      setTimeout(()=>document.body.classList.add('ready'),450);
-      try{sessionStorage.setItem('opened','1')}catch{}
-      setTimeout(()=>intro.remove(),1300);
-    };
-  })();
-
-  // D-day (한국 시간 기준)
-  (function(){
-    const kst=new Date(Date.now()+9*3600e3); const today=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
-    const diff=Math.round((Date.UTC(2026,11,15)-today)/864e5);
-    document.getElementById('dday').textContent= diff>0?'D-'+diff : diff===0?'오늘입니다':'';
-  })();
-
-  // 캘린더: 아이폰은 .ics, 그 외(안드로이드·PC)는 구글 캘린더
-  (function(){
-    if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) return;
-    const q=new URLSearchParams({action:'TEMPLATE',text:'개혁주의생명신학 7대 실천운동 송년의 밤',dates:'20261215T063000Z/20261215T110000Z',
-      location:'송도주사랑교회 (인천광역시 연수구 해돋이로 90)',details:'15:30 코이노니아 / 16:00 우먼콰이어 콘서트 / 17:00 송년의 밤 / 18:30 저녁만찬\n'+location.origin});
-    document.getElementById('calBtn').href='https://calendar.google.com/calendar/render?'+q;
-  })();
-
-  // 순차 등장 지연값
-  document.querySelectorAll('.cover .reveal').forEach((el,i)=>el.style.transitionDelay=(i*.16)+'s');
-  document.querySelectorAll('.moves span').forEach((el,i)=>el.style.transitionDelay=(.15+i*.09)+'s');
-  document.querySelectorAll('.sched li').forEach((el,i)=>el.style.transitionDelay=(i*.12)+'s');
   // 스크롤 등장
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.reveal,.bar,.gbar').forEach(el=>io.observe(el));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
   const copy=async v=>{try{await navigator.clipboard.writeText(v);toast('복사되었습니다')}catch{prompt('아래 내용을 복사해 주세요',v)}};
