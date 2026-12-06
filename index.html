@@ -456,6 +456,34 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paused){a.pause();a._resume=true}}else if(a._resume&&!userOff){a._resume=false;a.play().catch(()=>{})}});
   })();
 
+  // 자동 스크롤: 표지가 뜬 뒤 천천히 아래로 내려감. 손으로 만지면 잠시 멈췄다가 다시 이어짐
+  (function(){
+    if(RM) return;
+    const root=document.documentElement, SPEED=innerWidth>=900?60:48; // 초당 픽셀
+    let pos=scrollY, running=false, last=0, resumeT, done=false;
+    const maxY=()=>root.scrollHeight-innerHeight;
+    function step(t){
+      if(!running) return;
+      const dt=last?Math.min(64,t-last):16; last=t;
+      if(Math.abs(scrollY-pos)>3) pos=scrollY;          // 사용자가 직접 움직였으면 그 위치에서 이어감
+      pos=Math.min(maxY(),pos+SPEED*dt/1000);
+      window.scrollTo(0,pos);
+      if(pos>=maxY()-1){running=false;done=true;root.style.scrollBehavior='';return}
+      requestAnimationFrame(step);
+    }
+    function start(){ if(done||running) return; running=true; last=0; pos=scrollY; root.style.scrollBehavior='auto'; requestAnimationFrame(step) }
+    function pause(){ running=false; clearTimeout(resumeT) }
+    function resumeLater(ms){ clearTimeout(resumeT); resumeT=setTimeout(()=>{ if(scrollY<maxY()-1){done=false;start()} },ms) }
+    const hold=e=>{ if(e.target.closest&&e.target.closest('a,button')) return; pause(); };
+    addEventListener('touchstart',hold,{passive:true});
+    addEventListener('touchend',()=>resumeLater(3500),{passive:true});
+    addEventListener('wheel',()=>{pause();resumeLater(3500)},{passive:true});
+    addEventListener('keydown',()=>{pause();resumeLater(3500)});
+    addEventListener('mousedown',e=>{hold(e);resumeLater(3500)});
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); else resumeLater(1500) });
+    setTimeout(start,4000); // 표지 글자가 다 떠오른 뒤 시작
+  })();
+
   // 순차 등장 지연값
   document.querySelectorAll('.cover .reveal').forEach((el,i)=>el.style.transitionDelay=(.2+i*.18)+'s');
   document.querySelectorAll('.sched li').forEach((el,i)=>el.style.transitionDelay=(i*.12)+'s');
